@@ -52,8 +52,6 @@ A naive noisy KEM is only secure against passive attackers. An active attacker c
 
 That is larger than an X25519 public key (32 bytes) but small enough for TLS and most protocols. The hard part is not the bandwidth; it is updating every buffer, HSM and middlebox that assumed classical sizes.
 
-### Knowledge check
-
 <KnowledgeCheck
   question="What does ML-KEM decapsulation return when re-encryption does not match the received ciphertext?"
   options={["An error code", "The secret key", "A pseudorandom rejection key", "An empty string"]}
@@ -307,8 +305,6 @@ The modular analysis of Hofheinz, Hövelmanns and Kiltz explains which propertie
 <Callout variant="lab" title="Correctness is not security">
 A decapsulation failure is a correctness event. The FO transform turns correctness failures and adversarial tampering into the same observable outcome, which is what protects the scheme against chosen-ciphertext attacks.
 </Callout>
-
-### Knowledge check
 
 <KnowledgeCheck
   question="Which property does the FO transform add to a CPA-secure K-PKE?"

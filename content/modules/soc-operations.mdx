@@ -43,8 +43,6 @@ A detection is not finished when the rule fires. It needs an owner, a severity m
 
 NIST SP 800-61r3 frames incident response around preparation, detection and analysis, containment, eradication, recovery and post-incident learning, integrated with risk management. <Cite id="sp800-61r3" locator="§2–5" />
 
-### KnowledgeCheck
-
 <KnowledgeCheck
   question="What is the primary purpose of SOC triage?"
   options={["To close every alert quickly", "To decide what the evidence means and what action is justified", "To replace the SIEM", "To avoid documenting decisions"]}
@@ -239,7 +237,7 @@ $$
 \Pr(\text{attack} \mid \text{alert}) = \frac{\pi p}{\pi p + (1-\pi)q}.
 $$
 
-When attacks are rare, even a small $q$ can make most alerts false. This is why context and base rates are central to detection engineering. NIST's IDPS guidance stresses tuning and operational integration. <Cite id="sp800-94" locator="§2–4" />
+When attacks are rare, even a small $q$ can make most alerts false. This is why context and base rates are central to detection engineering. A rule that fires on every failed login is not a control; it is a denial-of-service attack on the analyst team. NIST's IDPS guidance stresses tuning and operational integration. <Cite id="sp800-94" locator="§2–4" />
 
 <Figure caption="Toggle process, parent, command-line, user and host predicates, then move the risk threshold. Compare the generated query's precision and recall against a hidden deterministic ground truth.">
   <DetectionQueryLab />
@@ -267,30 +265,10 @@ Incident response is decision-making with incomplete evidence. Good practice:
 - communicate with asset owners and legal/privacy teams,
 - document every action and timestamp.
 
-NIST SP 800-61r3 integrates response with cybersecurity risk management rather than treating it as a standalone checklist. <Cite id="sp800-61r3" locator="§2–5" />
+A false positive that isolates a domain controller is an outage; a delayed containment that lets ransomware spread is a breach. The playbook should make both failure modes explicit. NIST SP 800-61r3 integrates response with cybersecurity risk management rather than treating it as a standalone checklist. <Cite id="sp800-61r3" locator="§2–5" />
 
 <Callout variant="lab" title="Metrics can be gamed">
-Mean time to respond can be reduced by closing tickets faster. Pair speed metrics with quality metrics: reopened incidents, missed detections, evidence completeness and containment effectiveness.
-</Callout>
-
-
-
-## Detection quality under base rates
-
-For a detection with true-positive rate $p$, false-positive rate $q$ and attack prevalence $\pi$:
-
-$$
-\Pr(\text{attack} \mid \text{alert}) = \frac{\pi p}{\pi p + (1-\pi)q}.
-$$
-
-When attacks are rare, precision can be low even at high accuracy. This is why tuning, asset context and response cost are part of detection engineering. A rule that fires on every failed login is not a control; it is a denial-of-service attack on the analyst team.
-
-## Response under uncertainty
-
-Incident response is decision-making with incomplete evidence. Separate confirmed facts from hypotheses, preserve volatile evidence before containment when possible, and define containment thresholds in advance. A false positive that isolates a domain controller is an outage; a delayed containment that lets ransomware spread is a breach. The playbook should make both failure modes explicit.
-
-<Callout variant="lab" title="Metrics can be gamed">
-Mean time to respond can be reduced by closing tickets faster. Pair speed metrics with reopened incidents, missed detections, evidence completeness and containment success. Measure quality, not only throughput.
+Mean time to respond can be reduced by closing tickets faster. Pair speed metrics with quality metrics: reopened incidents, missed detections, evidence completeness and containment effectiveness. Measure quality, not only throughput.
 </Callout>
 
 ## Evidence preservation
@@ -348,54 +326,6 @@ The model is deliberately simple. It assumes that probabilities are meaningful a
 
 <Lens level={4} title="Building a SOC that survives volume">
 
-## Data engineering
-
-- **Schema:** adopt a common schema for users, hosts, IPs, processes and cloud resources.
-- **Time:** synchronise clocks; record both event and ingestion time.
-- **Retention:** hot searchable data versus cold archive; legal and privacy constraints.
-- **Cost:** high-cardinality fields and full packet capture are expensive; measure value.
-- **Reliability:** queueing, backpressure and parser failure handling.
-
-## Automation and response
-
-SOAR and automation help with enrichment, ticketing and repetitive containment. Automation needs:
-
-1. explicit authorisation and guardrails,
-2. idempotent actions,
-3. audit logs,
-4. rollback and human override,
-5. tests for false positives.
-
-<Callout variant="danger" title="Automated containment can automate an outage">
-Isolating a host or disabling an account on a bad signal is an availability attack. Gate high-impact actions behind confidence thresholds and approval, and rehearse recovery.
-</Callout>
-
-## People and process
-
-- Tiered triage works only with clear escalation criteria.
-- Detection engineers and analysts should share ownership of rule quality.
-- Run tabletop exercises for ransomware, identity compromise and cloud misconfiguration.
-- Rotate on-call and measure workload; fatigue degrades judgement.
-- Conduct blameless post-incident reviews and track action items.
-
-## A practical maturity path
-
-1. Centralise identity and endpoint logs.
-2. Build a small set of high-confidence detections with runbooks.
-3. Measure precision and response time; retire noise.
-4. Add threat hunting and ATT&CK coverage mapping.
-5. Automate low-risk enrichment and containment.
-6. Exercise recovery and evidence handling.
-
-<KnowledgeCheck
-  question="Why is a detection that fires on every failed login a poor SOC control?"
-  options={["Failed logins are never malicious", "Its false-positive volume overwhelms analysts and hides real signals", "It requires no log data", "It cannot be mapped to ATT&CK"]}
-  answer={1}
-  explanation="Failed logins are extremely common. Without correlation, asset context and thresholds, the rule creates noise and alert fatigue rather than actionable intelligence."
-/>
-
-
-
 ## Data engineering for a SOC
 
 - **Schema:** normalise users, hosts, IPs, processes and cloud resources.
@@ -407,6 +337,10 @@ Isolating a host or disabling an account on a bad signal is an availability atta
 ## Automation with guardrails
 
 SOAR and automated enrichment reduce repetitive work. High-impact actions need explicit authorisation, idempotency, audit logs, rollback and human override. An automated isolation action on a low-confidence signal is an availability attack with a good intention.
+
+<Callout variant="danger" title="Automated containment can automate an outage">
+Isolating a host or disabling an account on a bad signal is an availability attack. Gate high-impact actions behind confidence thresholds and approval, and rehearse recovery.
+</Callout>
 
 ## Building the team
 
@@ -424,6 +358,13 @@ SOAR and automated enrichment reduce repetitive work. High-impact actions need e
 4. Add threat hunting and ATT&CK coverage mapping.
 5. Automate low-risk enrichment and containment.
 6. Exercise recovery and evidence handling.
+
+<KnowledgeCheck
+  question="Why is a detection that fires on every failed login a poor SOC control?"
+  options={["Failed logins are never malicious", "Its false-positive volume overwhelms analysts and hides real signals", "It requires no log data", "It cannot be mapped to ATT&CK"]}
+  answer={1}
+  explanation="Failed logins are extremely common. Without correlation, asset context and thresholds, the rule creates noise and alert fatigue rather than actionable intelligence."
+/>
 
 ### Deployment, scale and observability
 

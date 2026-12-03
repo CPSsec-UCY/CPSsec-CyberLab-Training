@@ -61,8 +61,6 @@ AEAD security is scoped to a key, a nonce discipline and bounded usage. It does 
 
 The distinction between correctness and security matters. A decryptor can return exactly the original plaintext for every honest input and still leak information through errors, timing or partial output. Conversely, rejecting all ciphertexts is not useful even if it is “secure” against forgery. A deployment needs both a stated security goal and an operational definition of acceptable failure. <Cite id="rfc5116" locator="§2" />
 
-### Knowledge check
-
 <KnowledgeCheck
   question="What does an AEAD construction provide beyond confidentiality?"
   options={["Compression", "Integrity and authenticity of ciphertext and associated data", "Key exchange", "Forward secrecy by itself"]}

@@ -29,5 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...pages, ...modules, ...labs];
+  const embeds = LABS.map((lab) => ({
+    url: `${base}/visualizer-embed/${lab.slug}/`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.4,
+  }));
+
+  return [...pages, ...modules, ...labs, ...embeds];
 }

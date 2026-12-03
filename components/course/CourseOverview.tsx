@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BookOpen, CheckCircle2, Clock, ListChecks, Target, TerminalSquare } from "lucide-react";
 import type { Module } from "@/lib/types";
-import { LENSES } from "@/lib/lenses";
+import { ChapterTracker } from "@/components/learning/ChapterTracker";
 
 export function CourseOverview({ module }: { module: Module }) {
   return (
@@ -38,24 +38,13 @@ export function CourseOverview({ module }: { module: Module }) {
               <ListChecks className="h-3.5 w-3.5" /> course roadmap
             </p>
             <h2 className="mt-2 text-xl font-bold text-navy">Four chapters, one complete model</h2>
-            <ol className="mt-4 space-y-2">
-              {LENSES.map((lens) => {
-                const chapter = module.chapters.find((item) => item.level === lens.level);
-                return (
-                  <li key={lens.level}>
-                    <Link href={`#chapter-${lens.level}`} className="group flex items-start gap-3 rounded-xl border border-line bg-white p-3 transition hover:border-brand-200 hover:shadow-sm">
-                      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${lens.accentBorder} ${lens.accentBg} font-mono text-[10px] font-bold ${lens.accentText}`}>
-                        L{lens.level}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className={`block text-[9px] font-bold uppercase tracking-[0.1em] ${lens.accentText}`}>{lens.name}</span>
-                        <span className="mt-0.5 block text-xs font-semibold leading-5 text-navy group-hover:text-brand-700">{chapter?.title ?? lens.description}</span>
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ol>
+            <p className="mt-1 text-[11px] leading-5 text-body">
+              Each chapter changes the abstraction, not just the font size. Open a chapter directly, then mark it
+              understood once you can explain its main idea.
+            </p>
+            <div className="mt-4">
+              <ChapterTracker slug={module.slug} chapters={module.chapters} />
+            </div>
             <p className="mt-3 text-[10px] leading-5 text-muted">
               The full guide shows every chapter in sequence. Use the lens switcher to isolate one abstraction layer.
             </p>

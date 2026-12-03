@@ -63,7 +63,7 @@ lenses; CI fails if one is missing.
 | 25 | [SLH-DSA: signatures from hash functions alone](content/modules/slh-dsa.mdx) | Post-Quantum Cryptography |
 | 26 | [Side channels and constant-time implementation](content/modules/side-channel.mdx) | Systems & Hardware |
 
-The platform also includes a searchable glossary, a citation registry with BibTeX export, 32 standalone workbenches spanning red team, web exploitation, malware reverse engineering, rootkits, DFIR, threat hunting, cloud, supply chain, privacy, protocols and PQC, 26 guided command terminals and 26 free Linux practice shells that let learners test the workflows inside each course.
+The platform also includes a searchable glossary with a per-course vocabulary panel, a citation registry with BibTeX export, 32 standalone workbenches spanning red team, web exploitation, malware reverse engineering, rootkits, DFIR, threat hunting, cloud, supply chain, privacy, protocols and PQC, 26 guided command terminals and 26 free Linux practice shells that let learners test the workflows inside each course. Every workbench also has an embeddable view at `/visualizer-embed/<slug>/` for use in slides or an LMS.
 
 ## Architecture
 
@@ -100,7 +100,9 @@ flowchart LR
   virtual filesystem, working-directory state, pipes, redirection, history, tab completion, grep, find,
   file inspection and a dependency-free SHA-256 implementation. Course tools replay their guided output;
   shell builtins mutate only the in-memory lab. Fixtures live in `lib/linuxTerminal/`.
-- **Progress:** localStorage only. Nothing is transmitted.
+- **Learning path:** each course shows its prerequisites and the courses that depend on it, plus a chapter tracker that opens a specific lens and records local completion.
+- **Glossary cross-links:** every course ends with the terms mapped to it, each expandable with a definition, aliases and primary citations and linked back to the full glossary.
+- **Progress:** localStorage only. Module completion, chapter completion and optional “explain it back” reflections stay in the browser. Nothing is transmitted.
 
 ## Command labs
 

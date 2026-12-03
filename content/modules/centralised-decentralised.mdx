@@ -330,7 +330,7 @@ Ask how many independent entities can censor a transaction, finalise a block, ch
 
 ## Choosing an architecture
 
-Use centralisation when you need low latency, strong consistency, clear accountability and easy recovery. Use decentralisation when no single party should be able to censor or rewrite history, and the application tolerates weaker finality and higher coordination cost. Most systems are hybrids; document the boundary and test failure.
+Use centralisation when low latency, strong consistency, clear accountability and simple recovery dominate. Use decentralisation when credible censorship resistance matters more than coordination cost, weaker finality and harder incident response. Treat the choice as per-component: write down the trust boundary, and test the failure of each side rather than assuming the architecture label settles it.
 
 ### Deployment and observability
 

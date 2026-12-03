@@ -1,5 +1,6 @@
 import { getLens } from "@/lib/lenses";
 import type { LensLevel } from "@/lib/types";
+import { ChapterReflection } from "@/components/learning/ChapterReflection";
 
 interface LensProps {
   level: LensLevel;
@@ -35,6 +36,7 @@ export function Lens({ level, title, children }: LensProps) {
         </div>
       </div>
       <div className="prose prose-cyber max-w-none">{children}</div>
+      <ChapterReflection level={level} />
     </section>
   );
 }

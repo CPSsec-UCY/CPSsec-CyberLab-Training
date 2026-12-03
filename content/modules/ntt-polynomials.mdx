@@ -41,8 +41,6 @@ ML-KEM works in $R_q = \mathbb{Z}_q[X]/(X^n + 1)$. When a product term has degre
 
 For ML-KEM-768, one encapsulation or decapsulation runs several NTTs and point-wise products. The transform and Keccak hashing dominate the cycle count. Making the NTT fast, branch-free and vector-friendly is a core engineering problem, not an optional optimisation. <Cite id="fips203" locator="§4.3" />
 
-### Knowledge check
-
 <KnowledgeCheck
   question="What is the main asymptotic gain from the NTT?"
   options={["It reduces key size by half", "It turns O(n²) polynomial multiplication into O(n log n)", "It removes the need for modular reduction", "It makes the scheme quantum-safe"]}

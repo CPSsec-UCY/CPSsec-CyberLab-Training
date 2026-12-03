@@ -80,6 +80,15 @@ export function getModuleSlugs(): string[] {
   return getAllModules().map((module) => module.slug);
 }
 
+export function getModulesBySlugs(slugs: string[]): Module[] {
+  const wanted = new Set(slugs);
+  return getAllModules().filter((module) => wanted.has(module.slug));
+}
+
+export function getModuleDependents(slug: string): ModuleMeta[] {
+  return getAllModules().filter((module) => module.prerequisites.includes(slug));
+}
+
 export function getModulesByTrack(): { track: TrackName; modules: Module[] }[] {
   const modules = getAllModules();
   return TRACK_ORDER.map((track) => ({

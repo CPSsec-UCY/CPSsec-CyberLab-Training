@@ -114,8 +114,6 @@ A mature programme can be small. It has a repeatable intake process, versioned h
 
 Begin with a small number of high-value hunts tied to critical assets and recent incidents. Establish baseline behaviour and data-quality checks. Add automation only after the logic is understood and tested. Expand to broader behavioural coverage as telemetry and analyst capacity grow. Retire hunts that no longer answer a relevant question rather than keeping them alive for activity metrics.
 
-### KnowledgeCheck
-
 <KnowledgeCheck
   question="Which statement is the strongest threat-hunting hypothesis?"
   options={["Look for suspicious activity on finance systems", "Search for every failed login", "Determine whether new-device finance sign-ins correlate with encoded scripting processes outside approved changes", "Find as many alerts as possible"]}
@@ -213,8 +211,6 @@ Select “Map ATT&CK.” A technique is covered only when the required sources a
 
 Switch to the DNS hunt. The baseline changes, the expected look-alikes differ and the technique coverage depends on DNS plus network attribution. Use “Next hunt” to compare workflows, then reset to return to the initial state. All events, scores and labels are fictional; no command in the lab is executed.
 
-### WorkedExample
-
 <WorkedExample
   title="Turn a vague login alert into a correlated hunt"
   steps={[
@@ -252,8 +248,6 @@ A field being present is not enough; it must be populated with a meaningful valu
 NIST's log-management guidance treats infrastructure, retention and review as connected concerns. <Cite id="sp800-92" locator="§3–5 (log infrastructure, retention, review)" /> Operationally, record both numerator and denominator, the freshness cut-off and the exact required fields in the hunt record. If the intersection is too small, split the hypothesis into separately answerable questions rather than lowering the threshold until the incomplete data produces a match.
 
 Protect log data as sensitive information. Authentication records, command lines and DNS queries can contain personal data, credentials or business information. Apply access control, retention and redaction to working views while preserving originals under policy. NIST's log-management guidance connects protection and retention with effective operational use. <Cite id="sp800-92" locator="§3–5 (log infrastructure, retention, review)" />
-
-### KnowledgeCheck
 
 <KnowledgeCheck
   question="Why should a hunt preserve both event time and ingestion time?"
@@ -347,8 +341,6 @@ A Sigma rule should state a clear detection hypothesis, required log source, fie
 
 Version rules with parsers and field mappings. Deploy with rollback and monitor execution errors, match volume and query cost. Give suppressions an owner and expiry. A suppression that silently excludes an entire subnet can erase visibility when asset ownership changes. Review exceptions during incident retrospectives and when the environment changes.
 
-### WorkedExample
-
 <WorkedExample
   title="Evaluate a threshold change without hiding recall loss"
   steps={[
@@ -373,8 +365,6 @@ Prefer a small number of interpretable rules to an opaque score when the environ
 A detection is not ready for automated containment merely because precision is high on a small fixture. Test against larger benign populations, critical assets, unavailable enrichment services and partial data. High-impact actions require confidence gates, asset context, authorisation, rate limits, idempotency, audit logging and rollback.
 
 Run tabletop exercises with responders, asset owners and communications staff. Rehearse a false positive that isolates a critical service and a true positive that spreads across identities. Record decision latency and evidence preservation. Automation should reduce repetitive work without removing the approval path for irreversible or highly disruptive actions.
-
-### KnowledgeCheck
 
 <KnowledgeCheck
   question="A threshold change reduces false positives by 90% but lowers recall from 95% to 25%. What is the best interpretation?"
@@ -475,8 +465,6 @@ Use metrics to ask better questions. If a source repeatedly produces visibility 
 Store hunt records, queries, fixtures and lessons in a searchable knowledge base with ownership and review dates. Protect sensitive details and separate broadly reusable logic from case-specific evidence. Link detections to the hunts and incidents that motivated them so future analysts understand their intent.
 
 Retention should support repeat hunts and post-incident review. Hot data enables rapid investigation; cold archives support longer-range patterns and legal obligations. Balance cost, privacy and investigative value. Document retention by source and use case, and monitor whether the data actually arrives and remains searchable. A retention policy without ingestion verification is only an intention.
-
-### KnowledgeCheck
 
 <KnowledgeCheck
   question="What is the best outcome when a hunt cannot execute because required telemetry is missing?"

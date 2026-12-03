@@ -69,6 +69,31 @@ export function DepthLensProvider({ children }: { children: React.ReactNode }) {
     preserveScroll("Full guide: all four depth chapters are visible. Scroll position preserved.");
   }, [preserveScroll]);
 
+  useEffect(() => {
+    function revealChapter(event: Event) {
+      const level = Number((event as CustomEvent<unknown>).detail);
+      if (level !== 1 && level !== 2 && level !== 3 && level !== 4) return;
+
+      setLensState(level);
+      setMode("lens");
+      try {
+        window.localStorage.setItem(LENS_KEY, String(level));
+        window.localStorage.setItem(MODE_KEY, "lens");
+      } catch {
+        // Ignore storage failures.
+      }
+
+      window.requestAnimationFrame(() => {
+        document.getElementById(`chapter-${level}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        const announcer = document.getElementById("depth-lens-announcer");
+        if (announcer) announcer.textContent = `Chapter ${level} opened: ${getLens(level).name}.`;
+      });
+    }
+
+    window.addEventListener("cyberlab:show-chapter", revealChapter);
+    return () => window.removeEventListener("cyberlab:show-chapter", revealChapter);
+  }, []);
+
   return (
     <DepthLensContext.Provider value={{ lens, mode, setLens, showGuide }}>
       <div data-depth-root data-depth-mode={mode} data-active-lens={lens}>

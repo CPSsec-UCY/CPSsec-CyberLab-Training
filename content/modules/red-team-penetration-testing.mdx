@@ -95,8 +95,6 @@ For a web-facing component, OWASP ASVS can help translate architectural promises
   />
 </Figure>
 
-### KnowledgeCheck
-
 <KnowledgeCheck
   question="Which item most directly authorises an active test against a named host?"
   options={["A public DNS record", "A scanner that reports the host as reachable", "A signed scope entry naming the host, permitted techniques and testing window", "A vulnerability listed in a public database"]}
@@ -200,8 +198,6 @@ Traffic capture can confirm which host, port, protocol and payload actually part
 When a proxy or client retries a request, record the retry behaviour. A timeout may mean the service is slow, a middlebox dropped the connection or the client never sent the body. When TLS is involved, the proxy may see only connection metadata unless the test environment explicitly permits interception with a controlled certificate. Never install an interception certificate on a user's production browser as an informal testing convenience. The lab should make the observation method part of the experimental setup.
 
 Weidman's traffic-capture chapter connects protocol observation with testing rather than treating packet inspection as an end in itself. <Cite id="book-weidman-pentest" locator="Ch. 7, “Capturing Traffic” (filters, TCP streams and packet dissection)" /> Apply the same principle to application traces: preserve enough context to explain the result, but collect no more sensitive data than the decision requires. Evidence quality comes from relevance, provenance and reproducibility, not volume.
-
-### KnowledgeCheck
 
 <KnowledgeCheck
   question="A scanner reports a critical vulnerability because a service banner matches an affected version. What is the strongest next step?"
@@ -322,8 +318,6 @@ Now edit the allowlist so the selected host is absent. The decision changes to S
 
 Use the lab to rehearse conversations as well as clicks. What would you tell the range owner when scope fails? Which artefact proves the check happened? What would you preserve before cleanup? How would you distinguish a blocked control from a failed test? The simulator's evidence ledger is intentionally small, but the discipline scales to engagements with hundreds of observations.
 
-### KnowledgeCheck
-
 <KnowledgeCheck
   question="What does a controlled abort from a stack canary establish?"
   options={["Successful arbitrary code execution", "That the program detected an integrity violation and stopped", "That every memory operation in the program is safe", "That the input never reached the vulnerable function"]}
@@ -429,8 +423,6 @@ ATT&CK mappings can make the report useful to detection engineers. Map the obser
 A fix is not complete because a ticket is closed or a new build is deployed. Retest the original path with the same preconditions and confirm that the control changes the outcome before the sink. Also test the legitimate path to ensure the fix did not block required functionality. For an authorisation flaw, verify both the denied cross-tenant request and the allowed same-tenant request. For a parser flaw, verify the malformed fixture is rejected safely and normal documents still work.
 
 Where possible, turn the original demonstration into a regression test owned by engineering. OWASP ASVS provides a structure for verifiable requirements, but the test must still name the actual route, role, input and expected result. <Cite id="owasp-asvs" locator="V4 access control and V5 validation, sanitisation and encoding requirements" /> Record the test environment and date. A passing test in a different build or configuration may not close the finding.
-
-### KnowledgeCheck
 
 <KnowledgeCheck
   question="Why should cleanup preserve evidence?"

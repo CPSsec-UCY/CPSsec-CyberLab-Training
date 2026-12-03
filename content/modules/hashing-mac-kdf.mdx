@@ -60,8 +60,6 @@ Passwords are low-entropy, reused and often breached. Storing a fast hash such a
 `SHA256(password + salt)` is not password hashing. Use Argon2id, scrypt or bcrypt through a vetted library, with a unique salt per password and appropriate memory/time parameters. <Cite id="rfc9106" locator="§3–4" />
 </Callout>
 
-### Knowledge check
-
 <KnowledgeCheck
   question="What is the main reason to use Argon2id instead of SHA-256 for passwords?"
   options={["It produces shorter outputs", "It is memory-hard and tunable, making offline guessing expensive", "It encrypts the password", "It removes the need for salts"]}

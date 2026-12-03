@@ -39,8 +39,6 @@ The verifier recomputes a challenge hash from the message and a high-order part 
 
 ML-DSA signatures are 2.4–4.6 KB, substantially larger than ECDSA signatures but far smaller than SLH-DSA. They are a practical default for TLS certificates, code signing and general authentication. <Cite id="fips204" locator="§4" />
 
-### Knowledge check
-
 <KnowledgeCheck
   question="What would happen if ML-DSA skipped rejection sampling?"
   options={["Signatures would verify faster", "The signature distribution could leak the secret key", "The public key would be too large", "The scheme would become a KEM"]}

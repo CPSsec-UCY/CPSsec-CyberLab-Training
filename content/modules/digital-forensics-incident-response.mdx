@@ -103,8 +103,6 @@ This is a dependency schedule, not a new ranking. Provider exports and network p
   </div>
 </Figure>
 
-### KnowledgeCheck
-
 <KnowledgeCheck
   question="Which statement best describes the role of a cryptographic hash in forensic collection?"
   options={["It proves the artefact is malicious", "It proves the source system was collected completely", "It supports byte identity and integrity after hashing", "It establishes that collection was legally authorised"]}
@@ -198,8 +196,6 @@ Isolating a host often preserves memory by stopping new attacker activity, but i
 
 When feasible, capture memory first, then isolate, then acquire durable evidence. If active exfiltration or encryption demands immediate isolation, act and record what could not be preserved. In ransomware cases, preserving memory may be less valuable than stopping spread and retaining encryption indicators. In suspected credential theft, authentication logs and token histories may remain available after containment and should be exported promptly.
 
-### WorkedExample
-
 <WorkedExample
   title="Acquire a memory image with a reviewable custody record"
   steps={[
@@ -220,8 +216,6 @@ Memory evidence is often described as “what was running,” but that phrase is
 State the observation before the interpretation: “PID 5104 owned an established TCP socket to 198.51.100.24:443.” Then state the inference: “the process communicated with an unapproved destination during the incident window.” Then state the limit: “payload content and destination ownership are not established by the socket alone.” This structure makes the report useful to responders and resilient to challenge.
 
 Memory analysis also supports eradication. Identify persistence values, configuration files, command-and-control endpoints, encryption keys and credential-access artefacts that remain after the initial executable is deleted. Revoke exposed credentials and remove persistence at its source. A deleted file does not invalidate a stolen token, and a terminated process does not remove a service configured to relaunch it.
-
-### KnowledgeCheck
 
 <KnowledgeCheck
   question="Why must a failed or unsupported memory-analysis plugin be reported as a limitation?"
@@ -321,8 +315,6 @@ Filesystem-aware recovery uses structures to associate content with metadata. Ca
 
 When content matters, preserve both the recovered file and the method that produced it. Hash outputs, record source offsets and document validation. Open recovered documents only in a controlled analysis environment. A recovered executable may still be hostile, and a malformed file can exploit a parser. Static analysis should occur on verified working copies with limited privileges and no production network access.
 
-### WorkedExample
-
 <WorkedExample
   title="Interpret a deleted NTFS executable without overclaiming"
   steps={[
@@ -361,8 +353,6 @@ Start by acquiring memory, then disk. Notice that parsing logs and extracting fi
 Toggle clock skew after correlation. Endpoint event logs in the toy case are 90 seconds fast, and memory records are 135 seconds fast. Raw ordering places the memory socket and persistence observations after archive access; corrected ordering places them inside the execution chain. This is the practical reason to preserve raw time and normalised time separately.
 
 Edit the analyst hypothesis. A good hypothesis is specific enough to be challenged. The illustrative confidence score increases with independent evidence and correlation, but it is not a calibrated probability. The generated report lists facts, limitations and next actions even when evidence is incomplete. Compare the report before and after all four inputs are available; the missing unknowns should become narrower, not disappear.
-
-### KnowledgeCheck
 
 <KnowledgeCheck
   question="What is the safest conclusion when a deleted file's MFT record remains but its clusters have been reallocated?"
@@ -403,8 +393,6 @@ Consider three records: a file-write event at 09:12:00.100, a proxy receipt at 0
 The ledger turns an apparent sequence into testable propositions. If only hostname and approximate time connect two records, label the relationship weak even if the narrative is plausible. If a process GUID and file ID agree but clocks differ by two seconds, the relationship may be strong while the exact ordering remains uncertain. Keep those two judgements separate: **identity confidence** concerns whether records describe the same object or action; **temporal confidence** concerns when it occurred.
 
 A response decision can then be bounded without inventing a probability. “High confidence in execution and network communication; moderate confidence that this socket carried the staged archive; low confidence in sub-second order” supports preserving the archive and expanding network review. It does not, by itself, support attributing the action to a named person or claiming every byte left the organisation. This is how provenance and timeline correlation remain connected to operational choices rather than becoming a visually convincing but evidentially loose story.
-
-### WorkedExample
 
 <WorkedExample
   title="Correct clock skew before ordering process and memory events"
@@ -482,8 +470,6 @@ Measure investigation quality alongside speed. Useful measures include acquisiti
     {title: "Decide", detail: "Contain, recover and report findings with confidence and limitations.", tone: "teal"}
   ]}
 />
-
-### KnowledgeCheck
 
 <KnowledgeCheck
   question="Which practice most improves the defensibility of a super timeline?"

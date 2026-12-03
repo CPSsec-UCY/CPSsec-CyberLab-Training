@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, FlaskConical, TerminalSquare } from "lucide-react";
+import { ArrowLeft, Code2, FlaskConical, TerminalSquare } from "lucide-react";
 import { getLab, LABS } from "@/lib/labs";
 import { getModule } from "@/lib/modules";
 import { ModuleReferences } from "@/components/citations/ModuleReferences";
@@ -32,11 +32,17 @@ export default async function LabPage({ params }: { params: Promise<{ lab: strin
           <Link href="/lab/#catalog" className="inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-700 hover:underline">
             <ArrowLeft className="h-3.5 w-3.5" /> All workbenches
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="chip">{lab.category}</span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-emerald-700">
               <FlaskConical className="h-3 w-3" /> simulated lab
             </span>
+            <Link
+              href={`/visualizer-embed/${lab.slug}/`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-muted hover:border-brand-200 hover:text-brand-700"
+            >
+              <Code2 className="h-3 w-3" /> embed view
+            </Link>
           </div>
         </div>
         <header className="mb-7 max-w-3xl">

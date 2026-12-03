@@ -93,8 +93,6 @@ Record platform model, firmware version, boot mode, disk-encryption state, Secur
   result="Layer classification turns a vague rootkit alert into a collection and recovery plan. It also prevents a user-mode cleanup from being mistaken for eradication of an earlier firmware component."
 />
 
-### KnowledgeCheck
-
 <KnowledgeCheck
   question="Why can rebooting fail to eradicate a bootkit?"
   options={["Bootkits never persist", "The malicious component may participate in every boot before endpoint controls start", "Reboots always delete firmware", "Endpoint agents control all firmware"]}
@@ -204,8 +202,6 @@ Design attestation as a decision system. Specify what is measured, when it is me
   result="The incident is established by cross-source contradiction and preserved evidence. Layer and mechanism remain hypotheses until supported, but containment does not wait for perfect attribution."
 />
 
-### KnowledgeCheck
-
 <KnowledgeCheck
   question="What is the strongest interpretation of a successful Secure Boot decision?"
   options={["Every process on the host is benign", "The configured verification path accepted the boot components it checked", "No kernel rootkit can exist", "Attestation has repaired the platform"]}
@@ -300,8 +296,6 @@ This connection matters for blast radius. A user-mode endpoint hook may affect o
   result="Attestation becomes useful when it drives a bounded, reversible access decision and a defined evidence path. The mismatch is neither ignored nor treated as automatic proof of a specific implant."
 />
 
-### KnowledgeCheck
-
 <KnowledgeCheck
   question="Why does a clean container image not establish node integrity?"
   options={["Containers never use a kernel", "The node kernel, boot path and firmware sit below container isolation", "RBAC verifies firmware", "Secure Boot validates every image layer"]}
@@ -390,8 +384,6 @@ Measure precision and recall in the deployed platform population. Firmware misma
   ]}
   result="Containment follows privilege and exposure, recovery restores the earliest trust boundary and verification uses independent evidence. The incident is not closed when the first device boots successfully."
 />
-
-### KnowledgeCheck
 
 <KnowledgeCheck
   question="Which action best demonstrates recovery from a suspected UEFI implant?"

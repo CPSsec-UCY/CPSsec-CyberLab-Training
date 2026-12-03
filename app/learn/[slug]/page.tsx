@@ -3,10 +3,13 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { mdxOptions } from "@/lib/mdx";
 import { mdxComponents } from "@/components/mdx";
-import { getAdjacentModules, getModule, getModuleSlugs } from "@/lib/modules";
+import { getAdjacentModules, getModule, getModuleDependents, getModuleSlugs, getModulesBySlugs } from "@/lib/modules";
 import { getCitations } from "@/lib/citations";
+import { glossaryTermsForModule } from "@/lib/glossary";
 import { ModuleHeader } from "@/components/modules/ModuleHeader";
 import { ModuleNav } from "@/components/modules/ModuleNav";
+import { ModulePath } from "@/components/modules/ModulePath";
+import { ModuleGlossary } from "@/components/modules/ModuleGlossary";
 import { ModuleReferences } from "@/components/citations/ModuleReferences";
 import { CourseOverview } from "@/components/course/CourseOverview";
 import { DepthLensProvider } from "@/components/depth/DepthLensProvider";
@@ -39,12 +42,16 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
 
   const { prev, next } = getAdjacentModules(learningModule.slug);
   const citations = getCitations(learningModule.citations);
+  const prerequisites = getModulesBySlugs(learningModule.prerequisites);
+  const dependents = getModuleDependents(learningModule.slug);
+  const glossaryEntries = glossaryTermsForModule(learningModule.slug);
 
   return (
     <article>
       <ModuleHeader module={learningModule} citationCount={citations.length} />
 
       <CourseOverview module={learningModule} />
+      <ModulePath prerequisites={prerequisites} dependents={dependents} />
       <div className="container-page py-6">
         <DepthLensProvider>
           <DepthLensSwitcher />
@@ -54,6 +61,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
         </DepthLensProvider>
 
         <div className="mx-auto max-w-4xl">
+          <ModuleGlossary slug={learningModule.slug} entries={glossaryEntries} />
           <ModuleReferences ids={learningModule.citations} />
           <ModuleNav prev={prev} next={next} />
         </div>

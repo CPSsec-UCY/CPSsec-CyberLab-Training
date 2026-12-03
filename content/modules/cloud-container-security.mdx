@@ -73,8 +73,6 @@ Transport Layer Security version 1.3 authenticates the server through its certif
 
 TLS does not decide whether a workload should read a secret. That is an authorisation question. A stolen token sent over TLS remains a stolen token. A malicious process inside a legitimate pod can make perfectly valid TLS connections to the data service. This is why zero-trust architecture emphasises explicit authorisation per session, least privilege and policy enforcement close to resources rather than trusting network location alone. <Cite id="sp800-207" locator="§2–3 (tenets and architecture)" />
 
-### KnowledgeCheck
-
 <KnowledgeCheck
   question="Why is a private subnet not sufficient to protect a cloud database?"
   options={["Private subnets disable TLS", "A compromised workload or over-privileged identity inside the boundary may still reach it", "Databases cannot use private addresses", "Network location replaces authentication"]}
@@ -219,8 +217,6 @@ Work through a concrete denial. A reporting workload can read its configuration 
   result="No single vulnerability explains the breach. Public exposure, credential hygiene, role design and data egress controls compose into a complete attack path; defence in depth must remove several edges."
 />
 
-### KnowledgeCheck
-
 <KnowledgeCheck
   question="Why can a signed container still create a serious cloud incident?"
   options={["Signatures make containers run faster", "A signed image may contain vulnerabilities or run with excessive workload permissions", "Signing removes the need for network policy", "Signatures guarantee the registry is private"]}
@@ -345,8 +341,6 @@ A container compromise becomes more serious when the container shares sensitive 
 
 Runtime detection should look for unexpected process execution, host mounts, namespace changes, kernel module loading, container escape attempts and access to node credentials. These signals need context: some are expected for node agents or debug pods. Record the workload, namespace, node and admission decision so analysts can distinguish authorised platform activity from an application container reaching the host.
 
-### KnowledgeCheck
-
 <KnowledgeCheck
   question="Why is permission to create pods considered security-sensitive?"
   options={["Pods cannot run containers", "The creator controls the pod specification and may select privileged settings or a powerful service account", "Pod creation automatically grants cluster-admin", "Network policy ignores newly created pods"]}
@@ -451,8 +445,6 @@ A cloud runbook needs contacts as well as commands. Identify the incident comman
 Run tabletop exercises with realistic constraints: the identity provider is slow, audit export is delayed, the attacker is actively copying data and a proposed isolation would interrupt a critical service. The goal is not to memorise commands. It is to expose unclear authority, missing telemetry and recovery dependencies before a real incident.
 
 Measure readiness with evidence: percentage of production workloads using short-lived identity, percentage of clusters enforcing restricted pod security, time to export a complete audit trail, number of standing administrator grants and success rate of recovery exercises. Track policy drift and expired exceptions. Metrics should reward removal of attack paths, not only deployment speed.
-
-### KnowledgeCheck
 
 <KnowledgeCheck
   question="Why is restarting a compromised cloud workload insufficient recovery?"

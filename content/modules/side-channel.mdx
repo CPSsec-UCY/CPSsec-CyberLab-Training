@@ -45,8 +45,6 @@ Constant-time code means the sequence of instructions and memory addresses does 
 Constant-time code is designed to remove timing and cache-index leaks caused by secret-dependent control flow and addressing. It does not defeat power analysis, electromagnetic leakage or fault injection. Those need masking, hiding, redundancy and physical protections on top.
 </Callout>
 
-### Knowledge check
-
 <KnowledgeCheck
   question="Which of these is a constant-time violation?"
   options={["Adding two secret numbers", "Using a secret value as an array index", "Hashing a public message", "Comparing two public keys for equality"]}

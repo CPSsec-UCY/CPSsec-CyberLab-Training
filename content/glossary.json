@@ -1590,5 +1590,1497 @@
       "digital-forensics-incident-response",
       "red-team-penetration-testing"
     ]
+  },
+  {
+    "id": "cloud-shared-responsibility",
+    "term": "Cloud shared responsibility",
+    "definition": "The split of security duties between a cloud provider and its customer. The provider secures the physical and virtual infrastructure it operates; the customer remains responsible for configuration, identities, data and workloads they place on top.",
+    "aliases": [
+      "shared responsibility model"
+    ],
+    "citations": [
+      "nist-sp800-145",
+      "nist-sp800-190"
+    ],
+    "modules": [
+      "cloud-container-security",
+      "secure-software-supply-chain"
+    ],
+    "related": [
+      "security-category"
+    ]
+  },
+  {
+    "id": "workload-identity",
+    "term": "Workload identity",
+    "definition": "An identity issued to a running workload, such as a pod, function or virtual machine, so it can authenticate to other services without a long-lived static secret. Tokens are normally short-lived and bound to the workload's platform identity.",
+    "aliases": [
+      "service identity",
+      "managed identity"
+    ],
+    "citations": [
+      "nist-sp800-204",
+      "kubernetes-security"
+    ],
+    "modules": [
+      "cloud-container-security",
+      "identity-access-management"
+    ],
+    "related": [
+      "rbac-abac",
+      "token-revocation"
+    ]
+  },
+  {
+    "id": "kubernetes-rbac",
+    "term": "Kubernetes RBAC",
+    "definition": "Role-based access control in Kubernetes. Roles and ClusterRoles list verbs on resources; RoleBindings and ClusterRoleBindings grant them to users, groups or service accounts. Aggregated roles and wildcard verbs expand the effective permission set.",
+    "aliases": [
+      "Kubernetes role-based access control"
+    ],
+    "citations": [
+      "owasp-k8s-top-10",
+      "kubernetes-security"
+    ],
+    "modules": [
+      "cloud-container-security"
+    ],
+    "related": [
+      "rbac-abac",
+      "privilege-escalation"
+    ]
+  },
+  {
+    "id": "network-policy",
+    "term": "Kubernetes NetworkPolicy",
+    "definition": "A namespaced Kubernetes resource that selects pods and declares allowed ingress or egress traffic. Enforcement depends on a compatible CNI plugin; a policy object with no enforcing dataplane does not change packet delivery.",
+    "aliases": [
+      "K8s network policy"
+    ],
+    "citations": [
+      "kubernetes-security",
+      "nist-sp800-190"
+    ],
+    "modules": [
+      "cloud-container-security"
+    ],
+    "related": [
+      "trust-boundary"
+    ]
+  },
+  {
+    "id": "attack-path",
+    "term": "Attack path",
+    "definition": "A sequence of reachable identities, permissions, vulnerabilities and data stores that lets an adversary move from an initial foothold to a valuable objective. Cloud attack-path analysis treats IAM, compute, storage and network edges as one graph rather than isolated findings.",
+    "aliases": [
+      "attack graph"
+    ],
+    "citations": [
+      "mitre-attack",
+      "nist-sp800-145"
+    ],
+    "modules": [
+      "cloud-container-security",
+      "red-team-penetration-testing"
+    ],
+    "related": [
+      "lateral-movement",
+      "privilege-escalation"
+    ]
+  },
+  {
+    "id": "container-escape",
+    "term": "Container escape",
+    "definition": "A failure that lets code inside a container reach the host kernel, another workload or a broader platform capability than the container runtime intended. Causes include privileged containers, mounted host paths, kernel vulnerabilities and excessive capabilities.",
+    "aliases": [
+      "container breakout"
+    ],
+    "citations": [
+      "nist-sp800-190",
+      "owasp-k8s-top-10"
+    ],
+    "modules": [
+      "cloud-container-security",
+      "rootkits-bootkits"
+    ],
+    "related": [
+      "kernel-module"
+    ]
+  },
+  {
+    "id": "yara-rule",
+    "term": "YARA rule",
+    "definition": "A pattern-matching rule used to identify malware or suspicious files by strings, byte sequences and structural conditions. YARA is an evidence-selection tool: a match supports a hypothesis and must be validated with context, not treated as a verdict.",
+    "aliases": [
+      "YARA signature"
+    ],
+    "citations": [
+      "yara-docs"
+    ],
+    "modules": [
+      "malware-endpoint-forensics",
+      "malware-reverse-engineering-data-science"
+    ],
+    "related": [
+      "indicator-of-compromise"
+    ]
+  },
+  {
+    "id": "indicator-of-compromise",
+    "term": "Indicator of compromise (IOC)",
+    "definition": "An observable such as a hash, domain, IP address, registry key or filename associated with known malicious activity. Indicators are cheap to block and cheap for attackers to change, so they should be paired with behavioural detections.",
+    "aliases": [
+      "IOC"
+    ],
+    "citations": [
+      "nist-sp800-83r1",
+      "mitre-attack"
+    ],
+    "modules": [
+      "malware-endpoint-forensics",
+      "soc-operations",
+      "blue-team-threat-hunting",
+      "deep-packet-inspection"
+    ],
+    "related": [
+      "yara-rule",
+      "command-and-control"
+    ]
+  },
+  {
+    "id": "sandbox-detonation",
+    "term": "Sandbox detonation",
+    "definition": "Running a suspicious sample in an isolated, instrumented environment and observing process, file, registry and network behaviour. Sandboxes are detectable and can be evaded, so results are evidence about one execution, not a complete capability inventory.",
+    "aliases": [
+      "dynamic malware analysis",
+      "detonation"
+    ],
+    "citations": [
+      "nist-sp800-83r1",
+      "book-sikorski-honig-malware"
+    ],
+    "modules": [
+      "malware-endpoint-forensics",
+      "malware-reverse-engineering-data-science"
+    ],
+    "related": [
+      "edr"
+    ]
+  },
+  {
+    "id": "edr",
+    "term": "Endpoint detection and response (EDR)",
+    "definition": "A platform that records endpoint process, file, network and identity telemetry and supports detection, investigation and response. EDR data is high-value but also high-volume and privacy-sensitive; retention and query design are part of the control.",
+    "aliases": [
+      "endpoint detection and response"
+    ],
+    "citations": [
+      "nist-sp800-83r1",
+      "sysmon-docs"
+    ],
+    "modules": [
+      "malware-endpoint-forensics",
+      "soc-operations",
+      "blue-team-threat-hunting"
+    ],
+    "related": [
+      "telemetry",
+      "triage"
+    ]
+  },
+  {
+    "id": "memory-acquisition",
+    "term": "Memory acquisition",
+    "definition": "Capturing volatile system memory for later analysis. Live acquisition can alter the system and is never perfectly atomic, so the method, tool version, hashes and observed side effects must be documented.",
+    "aliases": [
+      "memory capture",
+      "memory imaging"
+    ],
+    "citations": [
+      "volatility-docs",
+      "book-ligh-memory-forensics"
+    ],
+    "modules": [
+      "digital-forensics-incident-response",
+      "malware-endpoint-forensics"
+    ],
+    "related": [
+      "order-of-volatility",
+      "memory-forensics"
+    ]
+  },
+  {
+    "id": "order-of-volatility",
+    "term": "Order of volatility",
+    "definition": "The principle that evidence should be collected from most to least volatile sources: CPU registers and cache, memory, network state, disk, then archival media. The order is a risk decision, not a rigid checklist, because containment may destroy evidence too.",
+    "aliases": [
+      "volatility order"
+    ],
+    "citations": [
+      "nist-sp800-86"
+    ],
+    "modules": [
+      "digital-forensics-incident-response"
+    ],
+    "related": [
+      "memory-acquisition",
+      "chain-of-custody"
+    ]
+  },
+  {
+    "id": "clock-skew",
+    "term": "Clock skew",
+    "definition": "The difference between a system's clock and a reference timebase. Skew and drift can reorder events across sources, so forensic timelines record raw timestamps, measured offsets and the correction method before drawing conclusions.",
+    "aliases": [
+      "clock drift",
+      "timestamp offset"
+    ],
+    "citations": [
+      "nist-sp800-86",
+      "book-carrier-filesystem-forensics"
+    ],
+    "modules": [
+      "digital-forensics-incident-response",
+      "soc-operations"
+    ],
+    "related": [
+      "super-timeline",
+      "telemetry"
+    ]
+  },
+  {
+    "id": "file-carving",
+    "term": "File carving",
+    "definition": "Recovering file content from raw storage by recognising headers, footers and structure rather than following filesystem metadata. Carving can recover deleted or orphaned data, but it may also concatenate fragments or produce false positives.",
+    "aliases": [
+      "data carving"
+    ],
+    "citations": [
+      "book-carrier-filesystem-forensics"
+    ],
+    "modules": [
+      "digital-forensics-incident-response"
+    ],
+    "related": [
+      "filesystem-forensics"
+    ]
+  },
+  {
+    "id": "dkom",
+    "term": "Direct kernel object manipulation (DKOM)",
+    "definition": "A technique that modifies kernel data structures directly to hide or alter the operating system's view of processes, drivers, files or network connections. DKOM breaks the assumption that trusted kernel APIs report complete state.",
+    "aliases": [
+      "DKOM"
+    ],
+    "citations": [
+      "book-matrosov-rootkits-bootkits"
+    ],
+    "modules": [
+      "rootkits-bootkits",
+      "malware-reverse-engineering-data-science"
+    ],
+    "related": [
+      "kernel-module",
+      "rootkit"
+    ]
+  },
+  {
+    "id": "kernel-module",
+    "term": "Kernel module",
+    "definition": "Loadable code that runs in the operating system kernel with the kernel's privileges. Legitimate drivers use modules; a malicious module can hook system calls, hide objects and persist across reboots unless integrity controls and signing are enforced.",
+    "aliases": [
+      "loadable kernel module",
+      "LKM"
+    ],
+    "citations": [
+      "book-matrosov-rootkits-bootkits"
+    ],
+    "modules": [
+      "rootkits-bootkits"
+    ],
+    "related": [
+      "dkom",
+      "rootkit"
+    ]
+  },
+  {
+    "id": "firmware-persistence",
+    "term": "Firmware persistence",
+    "definition": "Malicious or unauthorised code stored in platform firmware, option ROMs or boot components so that it survives operating-system reinstallation. Secure Boot, measured boot and firmware integrity verification reduce but do not eliminate the risk.",
+    "aliases": [
+      "firmware implant"
+    ],
+    "citations": [
+      "nist-sp800-193",
+      "book-matrosov-rootkits-bootkits"
+    ],
+    "modules": [
+      "rootkits-bootkits"
+    ],
+    "related": [
+      "uefi",
+      "secure-boot"
+    ]
+  },
+  {
+    "id": "anti-forensics",
+    "term": "Anti-forensics",
+    "definition": "Techniques intended to frustrate investigation, such as timestomping, log deletion, secure wiping, encryption or deliberate evidence fabrication. Anti-forensics changes confidence and coverage; it does not necessarily make activity invisible.",
+    "aliases": [
+      "anti-forensic"
+    ],
+    "citations": [
+      "nist-sp800-86"
+    ],
+    "modules": [
+      "digital-forensics-incident-response",
+      "rootkits-bootkits"
+    ],
+    "related": [
+      "chain-of-custody",
+      "file-carving"
+    ]
+  },
+  {
+    "id": "detection-hypothesis",
+    "term": "Detection hypothesis",
+    "definition": "A testable statement that predicts an attacker behaviour and the telemetry it should produce. A useful hypothesis names the observable, the expected pattern, the data source and the result that would falsify it.",
+    "aliases": [
+      "hunting hypothesis"
+    ],
+    "citations": [
+      "book-costa-gazcon-threat-hunting"
+    ],
+    "modules": [
+      "blue-team-threat-hunting"
+    ],
+    "related": [
+      "threat-hunting",
+      "telemetry"
+    ]
+  },
+  {
+    "id": "precision-recall",
+    "term": "Precision and recall",
+    "definition": "Precision is the fraction of alerts that are true; recall is the fraction of real attacks that are detected. Precision depends strongly on prevalence, so a high-recall rule can still produce an unusable queue when attacks are rare.",
+    "aliases": [
+      "precision",
+      "recall"
+    ],
+    "citations": [
+      "book-costa-gazcon-threat-hunting",
+      "sp800-94"
+    ],
+    "modules": [
+      "blue-team-threat-hunting",
+      "soc-operations",
+      "deep-packet-inspection"
+    ],
+    "related": [
+      "alert-fatigue",
+      "baseline"
+    ]
+  },
+  {
+    "id": "baseline",
+    "term": "Baseline",
+    "definition": "A documented model of normal behaviour for an asset class, identity or time window. Baselines make anomalies interpretable, but they age: software updates, new services and seasonal load can all create benign deviations.",
+    "aliases": [
+      "normal behaviour baseline"
+    ],
+    "citations": [
+      "book-costa-gazcon-threat-hunting",
+      "sp800-94"
+    ],
+    "modules": [
+      "blue-team-threat-hunting",
+      "soc-operations",
+      "deep-packet-inspection"
+    ],
+    "related": [
+      "precision-recall",
+      "telemetry"
+    ]
+  },
+  {
+    "id": "telemetry",
+    "term": "Telemetry",
+    "definition": "Structured observations emitted by systems, such as logs, metrics, traces and endpoint events. Detection quality is bounded by telemetry coverage, time accuracy, schema stability and retention, not only by the query written on top.",
+    "aliases": [
+      "security telemetry"
+    ],
+    "citations": [
+      "sp800-92",
+      "sp800-94"
+    ],
+    "modules": [
+      "blue-team-threat-hunting",
+      "soc-operations",
+      "deep-packet-inspection",
+      "digital-forensics-incident-response"
+    ],
+    "related": [
+      "detection-hypothesis",
+      "baseline"
+    ]
+  },
+  {
+    "id": "triage",
+    "term": "Alert triage",
+    "definition": "The first structured decision about an alert: whether it is a true positive, what asset and identity it involves, how urgent it is and who should act. Triage should record evidence and reasoning, not just a disposition label.",
+    "aliases": [
+      "alert triage"
+    ],
+    "citations": [
+      "sp800-61r3",
+      "book-luttgens-incident-response"
+    ],
+    "modules": [
+      "soc-operations",
+      "digital-forensics-incident-response",
+      "malware-endpoint-forensics"
+    ],
+    "related": [
+      "playbook",
+      "edr"
+    ]
+  },
+  {
+    "id": "playbook",
+    "term": "Incident response playbook",
+    "definition": "A documented, role-aware sequence of decisions and actions for a scenario such as ransomware, identity compromise or data exfiltration. A good playbook states authority, evidence to preserve, containment options and rollback criteria.",
+    "aliases": [
+      "runbook",
+      "response playbook"
+    ],
+    "citations": [
+      "sp800-61r3",
+      "book-bollinger-infosec-playbook"
+    ],
+    "modules": [
+      "soc-operations",
+      "digital-forensics-incident-response"
+    ],
+    "related": [
+      "incident-response",
+      "triage"
+    ]
+  },
+  {
+    "id": "lateral-movement",
+    "term": "Lateral movement",
+    "definition": "Adversary activity that moves from one compromised host, identity or service to another inside an environment. Detection usually depends on correlating authentication, process, network and cloud audit events rather than a single signature.",
+    "aliases": [
+      "east-west movement"
+    ],
+    "citations": [
+      "mitre-attack",
+      "sp800-61r3"
+    ],
+    "modules": [
+      "red-team-penetration-testing",
+      "blue-team-threat-hunting",
+      "soc-operations"
+    ],
+    "related": [
+      "attack-path",
+      "command-and-control"
+    ]
+  },
+  {
+    "id": "command-and-control",
+    "term": "Command and control (C2)",
+    "definition": "The channel an attacker uses to task and receive data from compromised systems. C2 can use HTTP, DNS, cloud services, social media or custom protocols, so detection often relies on beaconing shape, identity context and destination reputation.",
+    "aliases": [
+      "C2"
+    ],
+    "citations": [
+      "mitre-attack",
+      "zeek"
+    ],
+    "modules": [
+      "red-team-penetration-testing",
+      "blue-team-threat-hunting",
+      "deep-packet-inspection"
+    ],
+    "related": [
+      "lateral-movement",
+      "indicator-of-compromise"
+    ]
+  },
+  {
+    "id": "privilege-escalation",
+    "term": "Privilege escalation",
+    "definition": "Gaining a higher level of access than initially granted, such as moving from a normal user to administrator, root or a cloud role with broader permissions. It can exploit a vulnerability, a misconfiguration or excessive trust between identities.",
+    "aliases": [
+      "privesc"
+    ],
+    "citations": [
+      "mitre-attack",
+      "owasp-top-10"
+    ],
+    "modules": [
+      "red-team-penetration-testing",
+      "cloud-container-security"
+    ],
+    "related": [
+      "attack-path",
+      "kubernetes-rbac"
+    ]
+  },
+  {
+    "id": "pkce",
+    "term": "Proof Key for Code Exchange (PKCE)",
+    "definition": "An OAuth 2.0 extension that binds an authorization code to a one-time verifier held by the client. It prevents a code intercepted from the browser redirect from being redeemed by a different party.",
+    "aliases": [
+      "PKCE"
+    ],
+    "citations": [
+      "rfc9700",
+      "rfc6749"
+    ],
+    "modules": [
+      "identity-access-management",
+      "web-application-security"
+    ],
+    "related": [
+      "authorization-code-flow",
+      "oauth"
+    ]
+  },
+  {
+    "id": "jwt",
+    "term": "JSON Web Token (JWT)",
+    "definition": "A signed or encrypted JSON claims container used in OAuth 2.0, OpenID Connect and many APIs. A valid signature proves origin and integrity only within the issuer's key policy; the receiver must still validate issuer, audience, expiry, algorithm and replay context.",
+    "aliases": [
+      "JWT"
+    ],
+    "citations": [
+      "rfc7519",
+      "rfc9700"
+    ],
+    "modules": [
+      "identity-access-management"
+    ],
+    "related": [
+      "oidc",
+      "token-revocation"
+    ]
+  },
+  {
+    "id": "rbac-abac",
+    "term": "RBAC and ABAC",
+    "definition": "Two authorisation models. Role-based access control grants permissions through roles; attribute-based access control evaluates attributes of the subject, resource, action and context. Both can fail when role explosion, stale attributes or policy gaps are not reviewed.",
+    "aliases": [
+      "role-based access control",
+      "attribute-based access control"
+    ],
+    "citations": [
+      "sp800-207",
+      "nist-sp800-63b-4"
+    ],
+    "modules": [
+      "identity-access-management",
+      "cloud-container-security"
+    ],
+    "related": [
+      "kubernetes-rbac",
+      "workload-identity"
+    ]
+  },
+  {
+    "id": "token-revocation",
+    "term": "Token revocation",
+    "definition": "Invalidating an issued token or refresh credential before its natural expiry. Revocation is hard for self-contained tokens such as JWTs, so designs use short lifetimes, refresh rotation, revocation lists or sender-constrained tokens.",
+    "aliases": [
+      "access token revocation"
+    ],
+    "citations": [
+      "rfc9700",
+      "oidc-core"
+    ],
+    "modules": [
+      "identity-access-management"
+    ],
+    "related": [
+      "jwt",
+      "oauth"
+    ]
+  },
+  {
+    "id": "authorization-code-flow",
+    "term": "Authorization code flow",
+    "definition": "The OAuth 2.0 flow in which the browser receives a short-lived code and a backend exchanges it for tokens. With PKCE, state and exact redirect matching, it avoids exposing long-lived credentials to the user agent.",
+    "aliases": [
+      "authorisation code flow"
+    ],
+    "citations": [
+      "rfc6749",
+      "oidc-core"
+    ],
+    "modules": [
+      "identity-access-management"
+    ],
+    "related": [
+      "pkce",
+      "oauth"
+    ]
+  },
+  {
+    "id": "dependency-confusion",
+    "term": "Dependency confusion",
+    "definition": "An attack that exploits package-manager resolution to make a build install an attacker-controlled package instead of an internal one, often by publishing a higher version under the same name in a public registry.",
+    "aliases": [
+      "dependency substitution"
+    ],
+    "citations": [
+      "nist-sp800-161r1",
+      "nist-sp800-218"
+    ],
+    "modules": [
+      "secure-software-supply-chain",
+      "red-team-penetration-testing"
+    ],
+    "related": [
+      "supply-chain-attack",
+      "sbom"
+    ]
+  },
+  {
+    "id": "reproducible-build",
+    "term": "Reproducible build",
+    "definition": "A build process whose output can be independently rebuilt from the same source and inputs and verified byte-for-byte or by a documented equivalence. Reproducibility exposes hidden build steps and supports provenance claims.",
+    "aliases": [
+      "deterministic build"
+    ],
+    "citations": [
+      "slsa",
+      "nist-sp800-218"
+    ],
+    "modules": [
+      "secure-software-supply-chain"
+    ],
+    "related": [
+      "provenance",
+      "artifact-signing"
+    ]
+  },
+  {
+    "id": "artifact-signing",
+    "term": "Artifact signing",
+    "definition": "Using a cryptographic signature to bind a released artifact to an identity and a digest. Verification must check the expected identity, keyless workflow claims or trust root, the artifact digest and the policy that decides whether that signer is authorised.",
+    "aliases": [
+      "release signing",
+      "code signing"
+    ],
+    "citations": [
+      "sigstore",
+      "slsa"
+    ],
+    "modules": [
+      "secure-software-supply-chain"
+    ],
+    "related": [
+      "provenance",
+      "reproducible-build"
+    ]
+  },
+  {
+    "id": "supply-chain-attack",
+    "term": "Supply-chain attack",
+    "definition": "Compromise or abuse of a dependency, build system, maintainer account, distribution channel or update mechanism to reach downstream users. Defences span dependency policy, least-privilege CI, provenance, signing and runtime monitoring.",
+    "aliases": [
+      "software supply chain attack"
+    ],
+    "citations": [
+      "nist-sp800-161r1",
+      "nist-sp800-218"
+    ],
+    "modules": [
+      "secure-software-supply-chain",
+      "cloud-container-security"
+    ],
+    "related": [
+      "dependency-confusion",
+      "artifact-signing"
+    ]
+  },
+  {
+    "id": "trust-boundary",
+    "term": "Trust boundary",
+    "definition": "A line where data, identity or control passes between components with different privilege, ownership or assurance. Security review asks what crosses the boundary, who validates it and what happens when the receiver is compromised.",
+    "aliases": [
+      "security boundary"
+    ],
+    "citations": [
+      "owasp-asvs",
+      "owasp-top-10"
+    ],
+    "modules": [
+      "web-application-security",
+      "identity-access-management",
+      "cloud-container-security"
+    ],
+    "related": [
+      "object-authorisation",
+      "zero-trust"
+    ]
+  },
+  {
+    "id": "object-authorisation",
+    "term": "Object-level authorisation",
+    "definition": "Checking that the authenticated principal may act on the specific object requested, not merely that the principal is logged in or has the route's general permission. Missing object checks produce IDOR and cross-tenant data exposure.",
+    "aliases": [
+      "object-level access control",
+      "IDOR defence"
+    ],
+    "citations": [
+      "owasp-asvs",
+      "owasp-cheatsheets"
+    ],
+    "modules": [
+      "web-application-security",
+      "identity-access-management"
+    ],
+    "related": [
+      "trust-boundary",
+      "rbac-abac"
+    ]
+  },
+  {
+    "id": "content-security-policy",
+    "term": "Content Security Policy (CSP)",
+    "definition": "A browser policy delivered in a header or meta tag that restricts which script, style, image, frame and network sources a page may use. CSP reduces some injection impact but does not repair unsafe HTML handling or unsafe DOM sinks.",
+    "aliases": [
+      "CSP"
+    ],
+    "citations": [
+      "owasp-cheatsheets"
+    ],
+    "modules": [
+      "web-application-security",
+      "web-exploitation-offensive-tooling"
+    ],
+    "related": [
+      "xss",
+      "trust-boundary"
+    ]
+  },
+  {
+    "id": "traffic-analysis",
+    "term": "Traffic analysis",
+    "definition": "Inferring behaviour from packet and flow metadata such as timing, volume, direction, endpoints and protocol fields, even when payloads are encrypted. It supports hunting and triage but rarely proves content-level intent alone.",
+    "aliases": [
+      "network traffic analysis"
+    ],
+    "citations": [
+      "sp800-94",
+      "zeek"
+    ],
+    "modules": [
+      "deep-packet-inspection",
+      "soc-operations"
+    ],
+    "related": [
+      "flow-record",
+      "packet-reassembly"
+    ]
+  },
+  {
+    "id": "flow-record",
+    "term": "Flow record",
+    "definition": "A summary of a network conversation, usually keyed by addresses, ports and protocol, containing counters and timestamps. Flow records scale better than full packet capture but lose payload detail and may sample or time out short conversations.",
+    "aliases": [
+      "NetFlow",
+      "IPFIX record"
+    ],
+    "citations": [
+      "rfc7011",
+      "zeek"
+    ],
+    "modules": [
+      "deep-packet-inspection",
+      "soc-operations"
+    ],
+    "related": [
+      "traffic-analysis",
+      "telemetry"
+    ]
+  },
+  {
+    "id": "packet-reassembly",
+    "term": "Packet reassembly",
+    "definition": "Reconstructing a byte stream or datagram from fragments and segments so that higher-layer parsing sees what the endpoint sees. Incomplete reassembly, overlap policy and resource limits are both detection opportunities and evasion surfaces.",
+    "aliases": [
+      "TCP reassembly",
+      "IP defragmentation"
+    ],
+    "citations": [
+      "rfc9293",
+      "zeek"
+    ],
+    "modules": [
+      "deep-packet-inspection"
+    ],
+    "related": [
+      "traffic-analysis",
+      "flow-record"
+    ]
+  },
+  {
+    "id": "hpke",
+    "term": "Hybrid Public Key Encryption (HPKE)",
+    "definition": "A standard construction that combines a KEM, a KDF and an AEAD to encrypt a message to a recipient's public key. HPKE defines a precise context and export interface so protocols can derive bound keys rather than inventing their own composition.",
+    "aliases": [
+      "HPKE"
+    ],
+    "citations": [
+      "rfc9180"
+    ],
+    "modules": [
+      "asymmetric-primitives",
+      "tls-pki"
+    ],
+    "related": [
+      "kem",
+      "aead"
+    ]
+  },
+  {
+    "id": "hybrid-combiner",
+    "term": "Hybrid key combiner",
+    "definition": "The function that combines secrets from two or more key-exchange or KEM components into one session secret. A sound combiner must bind the transcript and remain secure if all but one component are broken; concatenation without domain separation is not automatically safe.",
+    "aliases": [
+      "hybrid combiner"
+    ],
+    "citations": [
+      "hybrid-design",
+      "rfc10024"
+    ],
+    "modules": [
+      "asymmetric-primitives",
+      "tls-pki"
+    ],
+    "related": [
+      "hybrid-key-exchange",
+      "hpke"
+    ]
+  },
+  {
+    "id": "prf",
+    "term": "Pseudorandom function (PRF)",
+    "definition": "A keyed function whose outputs are computationally indistinguishable from random to an adversary without the key. HMAC and HKDF are built from PRF assumptions, and domain-separated inputs keep one key from being reused across purposes.",
+    "aliases": [
+      "PRF"
+    ],
+    "citations": [
+      "rfc2104",
+      "fips180-4"
+    ],
+    "modules": [
+      "hashing-mac-kdf",
+      "symmetric-crypto"
+    ],
+    "related": [
+      "hmac",
+      "hkdf"
+    ]
+  },
+  {
+    "id": "collision-resistance",
+    "term": "Collision resistance",
+    "definition": "The property that it is computationally hard to find two distinct inputs with the same hash output. It is stronger than second-preimage resistance and is required wherever a digest stands in for a unique object, such as a certificate or artifact identity.",
+    "aliases": [
+      "collision resistance"
+    ],
+    "citations": [
+      "fips180-4",
+      "fips202"
+    ],
+    "modules": [
+      "hashing-mac-kdf",
+      "secure-software-supply-chain"
+    ],
+    "related": [
+      "hash-based-signature",
+      "prf"
+    ]
+  },
+  {
+    "id": "domain-separation",
+    "term": "Domain separation",
+    "definition": "Encoding purpose, protocol, version or context into a cryptographic input so that the same primitive used in two roles cannot be confused. It prevents cross-protocol attacks and keeps key-derivation outputs bound to their intended use.",
+    "aliases": [
+      "domain separation"
+    ],
+    "citations": [
+      "rfc5869",
+      "fips202"
+    ],
+    "modules": [
+      "hashing-mac-kdf",
+      "tls-pki"
+    ],
+    "related": [
+      "hkdf",
+      "prf"
+    ]
+  },
+  {
+    "id": "crqc",
+    "term": "Cryptographically relevant quantum computer (CRQC)",
+    "definition": "A quantum computer large and reliable enough to break deployed public-key cryptography at the parameters in use. The migration trigger is not the first quantum device but the point at which data must already be protected against future decryption.",
+    "aliases": [
+      "CRQC"
+    ],
+    "citations": [
+      "mosca2018",
+      "nist-ir8547"
+    ],
+    "modules": [
+      "quantum-threat",
+      "tls-pki"
+    ],
+    "related": [
+      "mosca-inequality",
+      "harvest-now-decrypt-later"
+    ]
+  },
+  {
+    "id": "mosca-inequality",
+    "term": "Mosca inequality",
+    "definition": "The migration condition x + y > z: if the time data must remain confidential (x) plus the migration time (y) exceeds the time until a relevant quantum computer exists (z), action is already late. It turns an abstract quantum threat into a scheduling decision.",
+    "aliases": [
+      "Mosca's inequality"
+    ],
+    "citations": [
+      "mosca2018"
+    ],
+    "modules": [
+      "quantum-threat",
+      "tls-pki"
+    ],
+    "related": [
+      "crqc",
+      "harvest-now-decrypt-later"
+    ]
+  },
+  {
+    "id": "implicit-rejection",
+    "term": "Implicit rejection",
+    "definition": "A KEM decapsulation behaviour that returns a pseudorandom key instead of an error when a ciphertext fails validation. The attacker cannot distinguish a rejected ciphertext from an accepted one, closing a chosen-ciphertext oracle.",
+    "aliases": [
+      "implicit rejection"
+    ],
+    "citations": [
+      "fips203"
+    ],
+    "modules": [
+      "ml-kem",
+      "asymmetric-primitives"
+    ],
+    "related": [
+      "fo-transform",
+      "decapsulation-failure"
+    ]
+  },
+  {
+    "id": "fiat-shamir",
+    "term": "Fiat–Shamir transform",
+    "definition": "A method that replaces an interactive verifier challenge with a hash of the statement and commitment, turning a sigma protocol into a non-interactive proof or signature. The hash must bind every relevant context and the challenge must be unpredictable.",
+    "aliases": [
+      "Fiat-Shamir heuristic"
+    ],
+    "citations": [
+      "fiat-shamir1986",
+      "fips204"
+    ],
+    "modules": [
+      "ml-dsa",
+      "zero-knowledge-mpc"
+    ],
+    "related": [
+      "schnorr",
+      "rejection-sampling"
+    ]
+  },
+  {
+    "id": "hint",
+    "term": "ML-DSA hint",
+    "definition": "A small piece of verification data that records where a signature's high bits rolled over during rejection sampling. The verifier uses the hint to reconstruct the correct high-bit vector without learning the secret.",
+    "aliases": [
+      "signature hint"
+    ],
+    "citations": [
+      "fips204"
+    ],
+    "modules": [
+      "ml-dsa"
+    ],
+    "related": [
+      "rejection-sampling",
+      "fiat-shamir"
+    ]
+  },
+  {
+    "id": "one-time-signature",
+    "term": "One-time signature",
+    "definition": "A signature scheme whose key pair may safely sign at most one message. Revealing two signatures under the same key exposes enough internal chain values to forge others, so hash-based designs compose many one-time keys into a many-time scheme.",
+    "aliases": [
+      "OTS"
+    ],
+    "citations": [
+      "wots2013",
+      "fips205"
+    ],
+    "modules": [
+      "slh-dsa"
+    ],
+    "related": [
+      "wots-plus",
+      "hypertree"
+    ]
+  },
+  {
+    "id": "pbft",
+    "term": "Practical Byzantine Fault Tolerance (PBFT)",
+    "definition": "A replicated state-machine protocol that tolerates Byzantine faults when fewer than one third of replicas are faulty. It uses primary ordering, backup prepared certificates and quorum certificates to ensure safety across view changes.",
+    "aliases": [
+      "PBFT"
+    ],
+    "citations": [
+      "castro-liskov1999"
+    ],
+    "modules": [
+      "centralised-decentralised"
+    ],
+    "related": [
+      "byzantine-fault",
+      "consensus"
+    ]
+  },
+  {
+    "id": "finality",
+    "term": "Finality",
+    "definition": "The point at which a committed transaction or state change cannot be reverted by the protocol without violating its safety rules. Probabilistic finality strengthens over time; deterministic finality follows from a quorum certificate but may cost liveness.",
+    "aliases": [
+      "transaction finality"
+    ],
+    "citations": [
+      "castro-liskov1999",
+      "nakamoto2008"
+    ],
+    "modules": [
+      "centralised-decentralised"
+    ],
+    "related": [
+      "consensus",
+      "cap-theorem"
+    ]
+  },
+  {
+    "id": "fedavg",
+    "term": "Federated averaging (FedAvg)",
+    "definition": "A federated optimisation method that sends a model to clients, trains locally for several steps and aggregates the resulting updates, usually by a weighted average. It reduces raw-data transfer but not all privacy risk.",
+    "aliases": [
+      "FedAvg"
+    ],
+    "citations": [
+      "mcmahan2017"
+    ],
+    "modules": [
+      "federated-learning"
+    ],
+    "related": [
+      "federated-learning",
+      "secure-aggregation"
+    ]
+  },
+  {
+    "id": "backdoor",
+    "term": "Federated backdoor",
+    "definition": "A poisoning attack that teaches a jointly trained model to misbehave on a trigger pattern while keeping normal accuracy. Because the trigger is rare, aggregate validation on ordinary data can miss it.",
+    "aliases": [
+      "model backdoor",
+      "trigger poisoning"
+    ],
+    "citations": [
+      "bagdasaryan2020"
+    ],
+    "modules": [
+      "federated-learning"
+    ],
+    "related": [
+      "model-poisoning",
+      "secure-aggregation"
+    ]
+  },
+  {
+    "id": "block-cipher",
+    "term": "Block cipher",
+    "definition": "A keyed permutation that encrypts fixed-size blocks, such as AES's 128-bit block. A mode of operation turns the block primitive into a message encryption scheme, and the mode, nonce and padding rules determine most real-world failures.",
+    "aliases": [
+      "AES block cipher"
+    ],
+    "citations": [
+      "fips197"
+    ],
+    "modules": [
+      "symmetric-crypto"
+    ],
+    "related": [
+      "mode-of-operation",
+      "aead"
+    ]
+  },
+  {
+    "id": "mode-of-operation",
+    "term": "Mode of operation",
+    "definition": "A construction that uses a block cipher to process messages longer than one block, such as CBC, CTR or GCM. Modes differ in parallelism, error propagation, nonce requirements and whether they provide authentication.",
+    "aliases": [
+      "cipher mode"
+    ],
+    "citations": [
+      "sp800-38d",
+      "fips197"
+    ],
+    "modules": [
+      "symmetric-crypto"
+    ],
+    "related": [
+      "block-cipher",
+      "iv"
+    ]
+  },
+  {
+    "id": "iv",
+    "term": "Initialisation vector (IV)",
+    "definition": "A per-message input that randomises encryption so identical plaintexts do not produce identical ciphertexts. Reusing an IV with CBC leaks equality relationships; reusing a nonce with CTR or GCM can expose plaintext and destroy authenticity.",
+    "aliases": [
+      "IV",
+      "nonce"
+    ],
+    "citations": [
+      "fips197",
+      "sp800-38d"
+    ],
+    "modules": [
+      "symmetric-crypto"
+    ],
+    "related": [
+      "nonce",
+      "mode-of-operation"
+    ]
+  },
+  {
+    "id": "stream-cipher",
+    "term": "Stream cipher",
+    "definition": "A cipher that generates a keystream and XORs it with the message, usually one byte or bit at a time. The same keystream must never be reused; ChaCha20 with a unique nonce is a modern example.",
+    "aliases": [
+      "keystream cipher"
+    ],
+    "citations": [
+      "rfc8439"
+    ],
+    "modules": [
+      "symmetric-crypto"
+    ],
+    "related": [
+      "nonce",
+      "aead"
+    ]
+  },
+  {
+    "id": "key-wrap",
+    "term": "Key wrapping",
+    "definition": "Encrypting and integrity-protecting a key for storage or transport under another key. A wrapping design must bind the wrapped key's context and reject reordering or substitution, not merely encrypt the bytes.",
+    "aliases": [
+      "key encapsulation for keys"
+    ],
+    "citations": [
+      "rfc5116",
+      "sp800-57pt1r5"
+    ],
+    "modules": [
+      "symmetric-crypto"
+    ],
+    "related": [
+      "aead",
+      "key-management"
+    ]
+  },
+  {
+    "id": "static-analysis",
+    "term": "Static malware analysis",
+    "definition": "Examining a file without executing it: headers, imports, strings, sections, entropy, signatures and disassembly. It is fast and safe but can be defeated by packing, obfuscation and environment checks, so it is usually paired with dynamic evidence.",
+    "aliases": [
+      "static malware analysis"
+    ],
+    "citations": [
+      "book-sikorski-honig-malware",
+      "book-saxe-sanders-malware-data-science"
+    ],
+    "modules": [
+      "malware-reverse-engineering-data-science",
+      "malware-endpoint-forensics"
+    ],
+    "related": [
+      "sandbox-detonation",
+      "yara-rule"
+    ]
+  },
+  {
+    "id": "dynamic-analysis",
+    "term": "Dynamic malware analysis",
+    "definition": "Observing a sample while it runs in an instrumented sandbox or virtual machine: process creation, file and registry writes, network connections and API calls. Behaviour can be evaded by environmental checks, so absence of activity is not proof of benignity.",
+    "aliases": [
+      "behavioural malware analysis"
+    ],
+    "citations": [
+      "book-sikorski-honig-malware",
+      "nist-sp800-83r1"
+    ],
+    "modules": [
+      "malware-reverse-engineering-data-science",
+      "malware-endpoint-forensics"
+    ],
+    "related": [
+      "sandbox-detonation",
+      "static-analysis"
+    ]
+  },
+  {
+    "id": "disassembly",
+    "term": "Disassembly",
+    "definition": "Translating machine code back into assembly instructions for analysis. Disassembly can be confused by overlapping instructions, self-modifying code and data embedded in code, so analysts combine it with debugging and control-flow recovery.",
+    "aliases": [
+      "code disassembly"
+    ],
+    "citations": [
+      "book-erickson-hacking",
+      "book-sikorski-honig-malware"
+    ],
+    "modules": [
+      "malware-reverse-engineering-data-science"
+    ],
+    "related": [
+      "static-analysis",
+      "control-flow-graph"
+    ]
+  },
+  {
+    "id": "control-flow-graph",
+    "term": "Control-flow graph (CFG)",
+    "definition": "A graph of basic blocks and the branches between them, recovered from a binary or source program. CFGs support similarity comparison, anomaly detection and reverse engineering, but indirect jumps and obfuscation make recovery approximate.",
+    "aliases": [
+      "CFG"
+    ],
+    "citations": [
+      "book-saxe-sanders-malware-data-science"
+    ],
+    "modules": [
+      "malware-reverse-engineering-data-science"
+    ],
+    "related": [
+      "disassembly",
+      "static-analysis"
+    ]
+  },
+  {
+    "id": "concept-drift",
+    "term": "Concept drift",
+    "definition": "A change over time in the relationship between features and labels, so a model trained on old behaviour becomes less accurate. In malware detection, new families, packers and benign software updates can all cause drift and require monitoring rather than one-off validation.",
+    "aliases": [
+      "model drift"
+    ],
+    "citations": [
+      "book-saxe-sanders-malware-data-science"
+    ],
+    "modules": [
+      "malware-reverse-engineering-data-science"
+    ],
+    "related": [
+      "precision-recall",
+      "baseline"
+    ]
+  },
+  {
+    "id": "persistence",
+    "term": "Persistence mechanism",
+    "definition": "A technique that lets an attacker regain execution after reboot, logoff or credential change, such as a service, scheduled task, startup entry, bootkit or cloud identity backdoor. Detection requires knowing the legitimate baseline for each platform.",
+    "aliases": [
+      "autostart persistence"
+    ],
+    "citations": [
+      "mitre-attack",
+      "sysmon-docs"
+    ],
+    "modules": [
+      "malware-endpoint-forensics",
+      "rootkits-bootkits"
+    ],
+    "related": [
+      "rootkit",
+      "edr"
+    ]
+  },
+  {
+    "id": "process-injection",
+    "term": "Process injection",
+    "definition": "Running attacker code inside another process's address space to hide activity, inherit trust or access memory. Common variants include remote thread creation, APC injection and process hollowing; telemetry often shows unusual cross-process memory operations.",
+    "aliases": [
+      "code injection"
+    ],
+    "citations": [
+      "mitre-attack",
+      "sysmon-docs"
+    ],
+    "modules": [
+      "malware-endpoint-forensics"
+    ],
+    "related": [
+      "edr",
+      "persistence"
+    ]
+  },
+  {
+    "id": "living-off-the-land",
+    "term": "Living off the land",
+    "definition": "Using legitimate installed tools and system features, such as PowerShell, WMI or certutil, to perform attacker actions while blending with normal administration. Detection depends on command-line context, parentage and sequence rather than a malicious file hash.",
+    "aliases": [
+      "LOLBins"
+    ],
+    "citations": [
+      "mitre-attack",
+      "sysmon-docs"
+    ],
+    "modules": [
+      "malware-endpoint-forensics",
+      "blue-team-threat-hunting"
+    ],
+    "related": [
+      "indicator-of-compromise",
+      "telemetry"
+    ]
+  },
+  {
+    "id": "prefetch",
+    "term": "Prefetch evidence",
+    "definition": "Windows execution artefacts that record that an application ran, often including a run count and referenced files. Prefetch can support execution claims but may be disabled, cleaned or absent on servers and modern storage configurations.",
+    "aliases": [
+      "Windows Prefetch"
+    ],
+    "citations": [
+      "book-ligh-memory-forensics"
+    ],
+    "modules": [
+      "malware-endpoint-forensics",
+      "digital-forensics-incident-response"
+    ],
+    "related": [
+      "order-of-volatility",
+      "super-timeline"
+    ]
+  },
+  {
+    "id": "request-smuggling",
+    "term": "HTTP request smuggling",
+    "definition": "A class of desynchronisation attacks in which front-end and back-end HTTP parsers disagree about message boundaries. Conflicting Content-Length and Transfer-Encoding handling can let one request be interpreted as part of another.",
+    "aliases": [
+      "HTTP desync"
+    ],
+    "citations": [
+      "rfc9112",
+      "cwe-top-25"
+    ],
+    "modules": [
+      "web-exploitation-offensive-tooling",
+      "web-application-security"
+    ],
+    "related": [
+      "trust-boundary",
+      "content-security-policy"
+    ]
+  },
+  {
+    "id": "path-traversal",
+    "term": "Path traversal",
+    "definition": "An attack that uses relative path segments or encoding tricks to escape an intended directory and read or write another file. Canonicalisation, allow-lists and avoiding user-controlled file paths are the durable defences.",
+    "aliases": [
+      "directory traversal"
+    ],
+    "citations": [
+      "owasp-top-10",
+      "cwe-top-25"
+    ],
+    "modules": [
+      "web-exploitation-offensive-tooling",
+      "web-application-security"
+    ],
+    "related": [
+      "trust-boundary",
+      "ssrf"
+    ]
+  },
+  {
+    "id": "insecure-deserialization",
+    "term": "Insecure deserialization",
+    "definition": "Reconstructing objects from untrusted serialized data in a way that lets the attacker influence types, constructors or gadget chains. The risk is code execution or privilege change, not merely corrupted data.",
+    "aliases": [
+      "deserialization"
+    ],
+    "citations": [
+      "owasp-top-10",
+      "cwe-top-25"
+    ],
+    "modules": [
+      "web-exploitation-offensive-tooling",
+      "web-application-security"
+    ],
+    "related": [
+      "trust-boundary",
+      "sqli"
+    ]
+  },
+  {
+    "id": "race-condition",
+    "term": "Race condition",
+    "definition": "A flaw where the result depends on the timing or interleaving of concurrent operations, such as two requests both passing a balance check before either debits. Tests need controlled concurrency and repeatable evidence, not a single lucky request.",
+    "aliases": [
+      "TOCTOU",
+      "time-of-check to time-of-use"
+    ],
+    "citations": [
+      "owasp-top-10",
+      "cwe-top-25"
+    ],
+    "modules": [
+      "web-exploitation-offensive-tooling",
+      "web-application-security"
+    ],
+    "related": [
+      "object-authorisation",
+      "trust-boundary"
+    ]
+  },
+  {
+    "id": "fuzzing",
+    "term": "Fuzzing",
+    "definition": "Automated input generation with mutation or coverage feedback to find crashes, hangs and unexpected behaviour. A fuzzer finds candidates; reproduction, root-cause analysis and impact assessment remain human work.",
+    "aliases": [
+      "fuzz testing"
+    ],
+    "citations": [
+      "owasp-top-10",
+      "book-stuttard-pinto-web-hacking"
+    ],
+    "modules": [
+      "web-exploitation-offensive-tooling",
+      "secure-software-supply-chain"
+    ],
+    "related": [
+      "race-condition",
+      "trust-boundary"
+    ]
   }
 ]

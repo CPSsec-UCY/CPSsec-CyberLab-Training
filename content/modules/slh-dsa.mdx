@@ -42,8 +42,6 @@ SLH-DSA signatures are large — 7,856 bytes for the smallest "s" parameter set,
 Code signing roots, firmware verification, long-lived archives and conservative government profiles may happily accept a 30 KB signature to avoid relying on lattices. Interactive protocols with tight packet budgets usually will not.
 </Callout>
 
-### Knowledge check
-
 <KnowledgeCheck
   question="What is the main operational advantage of SLH-DSA over XMSS?"
   options={["Smaller signatures", "It is stateless, so there is no one-time-key counter to lose", "It uses lattices", "It needs no hash function"]}
@@ -100,16 +98,6 @@ FIPS 205 treats input destruction, public-key validation and side-channel or fau
 2. **FORS** (Forest of Random Subsets) signs a digest using a few-time signature scheme: several small trees, one leaf revealed per tree.
 3. **Hypertree** uses XMSS-style layers. Each layer signs the roots of the trees below it with WOTS+. The top root is the public key.
 
-## The signing flow
-
-1. Derive the randomizer with `SK.prf` from the signing input.
-2. Hash the message with the randomizer to obtain a digest.
-3. Use FORS to sign the digest.
-4. Use a WOTS+ key in the bottom hypertree layer to sign the FORS public key.
-5. Include the authentication path up the hypertree, signing each tree root with the layer above.
-
-Verification reverses the process and checks hashes up to the root. <Cite id="fips205" locator="§7" />
-
 ## Parameters
 
 The standard defines 12 parameter sets: SHA-2 and SHAKE variants, each at categories 1, 3 and 5, in "small" (s) and "fast" (f) flavours. The additional-signature track and the SPHINCS+ design history are documented in the NIST status report. <Cite id="nist-ir8545" locator="§4" />
@@ -141,12 +129,6 @@ A WOTS+ signature reveals one hash-chain value per digit. A second signature on 
 XMSS and LMS are standardised and efficient, but the signer must guarantee that every one-time key is used at most once. Backups, failover and disaster recovery must all preserve that invariant. <Cite id="rfc8391" locator="§3–4" />
 </Callout>
 
-
-## WOTS+ by example
-
-A WOTS+ key is a set of hash chains. To sign a base-$w$ digit, the signer reveals the chain value at that digit's position. The verifier applies the remaining hash steps to recover the chain endpoint. Revealing two different values for the same chain would let an attacker compute later values and forge.
-
-FORS signs a digest with a small forest of trees: one leaf is revealed per tree, and the authentication path lets the verifier recompute each root. The roots are then signed by the bottom XMSS layer.
 
 ## Signing flow
 
@@ -226,45 +208,19 @@ For SHAKE-128s, the public key contains two 16-byte values: the independently ge
 
 <Lens level={3} title="Hash assumptions, few-time security and tight bounds">
 
-## WOTS+ as a one-time signature
-
-WOTS+ signs a base-$w$ representation of an $n$-byte digest. Each digit selects a position along a hash chain. The public key is the endpoint of every chain; a signature reveals intermediate values. Security reduces to the second-preimage resistance of the chain function, with careful domain separation through addresses. <Cite id="wots2013" locator="pp. 173–188" />
-
-## FORS as a few-time signature
-
-FORS signs $k$ chunks of the message digest. For each chunk, the signer reveals one secret leaf in a tree of height $a$; the verifier recomputes the root from the leaf and its authentication path. An attacker who obtains many FORS signatures on related digests can gradually learn more leaves, which is why the parameter sets are chosen for a bounded number of signatures. <Cite id="fips205" locator="§8" />
-
-## Hypertree correctness
-
-The hypertree is a sequence of XMSS trees. A signature at the bottom layer includes a WOTS+ signature on the FORS public key. Each higher layer signs the root of the tree below. Verification recomputes each root and finally compares with the public key.
-
-<Callout variant="lab" title="Security bound sketch">
-The forgery probability is bounded by the probability of breaking the hash functions plus the probability of a FORS/WOTS+ one-time key collision across the allowed number of signatures. The standard's analysis is parameterised by the number of hash queries and the number of signatures; the 2024 standard claims EUF-CMA security for up to $2^{64}$ signatures per key pair under its assumptions. <Cite id="fips205" locator="§11" />
-</Callout>
-
-## Quantum margins
-
-Hash-based signatures are attractive post-quantum because the assumptions are minimal. Grover still applies:
-
-- preimage resistance drops from $2^n$ to $2^{n/2}$,
-- collision resistance drops to about $2^{n/3}$ with quantum collision-finding.
-
-The parameter sets choose $n = 16, 24, 32$ bytes to meet categories 1, 3 and 5 with these reductions in mind. There is no algebraic structure to attack, but there is also no free lunch: the signature size grows to pay for the conservative proof.
-
-## What the proof does not cover
-
-It does not cover implementation faults, state reuse (for stateful cousins), randomness failures, or side-channel leakage. Those are engineering problems, not hash-function problems.
-
-
 ## Security from hashes alone
 
-WOTS+ reduces to second-preimage resistance of the chain function with domain-separated addresses. FORS is a few-time signature; the parameter sets bound how many signatures an attacker can collect before the probability of a useful collision becomes significant. The hypertree extends a small number of one-time keys into many signatures.
+WOTS+ reduces to second-preimage resistance of the chain function with domain-separated addresses. FORS is a few-time signature; the parameter sets bound how many signatures an attacker can collect before the probability of a useful collision becomes significant. The hypertree extends a small number of one-time keys into many signatures. <Cite id="wots2013" locator="pp. 173–188" /> <Cite id="fips205" locator="§5 and §8" />
 
 The security bound accounts for hash queries, signature queries and the probability of a FORS or WOTS+ collision. FIPS 205 claims EUF-CMA security up to $2^{64}$ signatures for the standard parameter sets. <Cite id="fips205" locator="§11" />
 
 ## Quantum margins
 
 Grover halves preimage security and quantum collision search reduces collision security further. The parameter sets use $n=16,24,32$ bytes for categories 1, 3 and 5. The conservative assumption is the selling point, but the signature size pays for it.
+
+## What the proof does not cover
+
+It does not cover implementation faults, state reuse (for stateful cousins), randomness failures, or side-channel leakage. Those are engineering problems, not hash-function problems.
 
 <Callout variant="lab" title="Few-time is not many-time">
 FORS and WOTS+ are not general-purpose many-time signatures. The hypertree and parameter choices keep the number of revealed one-time keys within the security bound. Reusing a WOTS+ key across two different digests is a break.
@@ -294,8 +250,6 @@ With $a=12$, $k=14$ and $Q=10$, that expression is about 14.3%. This is intuitio
 
 WOTS+ has another failure pattern. Its second-preimage argument assumes that an attacker cannot find a different digest whose base-$w$ digits permit a compatible signature from the revealed chain values. Address separation keeps chains at different layers, trees, key pairs and positions in distinct hash domains. Omitting an address component collapses those domains and invalidates the reduction even if every individual hash call is correct. <Cite id="wots2013" locator="pp. 173–188" />
 
-
-WOTS+ has a different failure pattern. Its base-$w$ digit sequences are designed so that a second-preimage attack must find a new digest with a compatible signature. The checksum chains prevent an attacker from simply choosing arbitrary digits that keep the signature shorter. Address separation ensures that chains at different positions, layers and trees are independent hash domains. Omitting an address component collapses those domains and invalidates the argument. <Cite id="wots2013" locator="pp. 173–188" />
 
 Hypertree correctness follows by induction. The bottom layer's XMSS signature authenticates the FORS public key under a leaf of its tree. The next layer authenticates that tree's root, and so on. At layer $\ell$, the verifier recomputes the signed root using the supplied WOTS+ signature and authentication path, then uses it as the target root for layer $\ell-1$. After the top layer, equality with the public root establishes that the same sequence of one-time keys authenticated the original digest.
 

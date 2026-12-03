@@ -215,30 +215,6 @@ For the companion MPC computation, represent the same values as shares and evalu
 
 <Lens level={3} title="Completeness, soundness and simulation">
 
-## The three properties
-
-- **Completeness:** an honest prover with a valid witness convinces the verifier.
-- **Soundness:** a prover without a witness cannot convince the verifier except with small probability.
-- **Zero knowledge:** a simulator can produce transcripts indistinguishable from real ones without the witness.
-
-<Callout variant="lab" title="Simulation is the definition">
-For Schnorr, the simulator picks $c$ and $s$ first, then sets $t = g^s y^{-c}$. The resulting transcript is distributed like a real proof, so the proof leaks nothing beyond validity. The random-oracle model is doing real work when Fiat–Shamir replaces the interactive challenge.
-</Callout>
-
-## Trusted setup
-
-Some SNARKs require a structured reference string. A compromised ceremony can enable false proofs. Multi-party ceremonies reduce the risk, but you must verify the parameters and the ceremony transcript. Transparent proof systems avoid this trust assumption at a performance cost.
-
-## MPC security
-
-For secret-sharing MPC, correctness follows from linearity of sharing and a secure multiplication protocol. Security is argued by simulation: whatever the adversary sees can be generated from its inputs and outputs. The number of corruptions, corruption timing and network model all matter.
-
-## Output leakage
-
-Even a perfect MPC reveals the output. If the function's output identifies an individual or allows differencing attacks, the protocol is not enough. Combine MPC with differential privacy or query restrictions when the output itself is sensitive.
-
-
-
 ## Completeness, soundness and simulation
 
 - **Completeness:** an honest prover with a valid witness convinces the verifier.
@@ -254,6 +230,10 @@ A SNARK setup can produce a structured reference string. If the toxic waste is r
 ## MPC security models
 
 A semi-honest protocol assumes parties follow the protocol but inspect the transcript. A malicious model must also handle incorrect inputs, selective abort and collusion. Security is stated relative to a corruption threshold and a network model (synchronous or asynchronous). The output itself may leak; MPC alone does not provide differential privacy.
+
+## Output leakage
+
+Even a perfect MPC reveals the output. If the function's output identifies an individual, or if consecutive releases allow differencing attacks, the protocol is not enough. Combine MPC with differential privacy, minimum cohort sizes or query restrictions when the output itself is sensitive. Treat the release policy as part of the circuit specification, because the most secure computation can still disclose its answer.
 
 <Callout variant="lab" title="Circuit correctness is a security property">
 If the circuit checks the wrong predicate, a valid proof certifies a false business statement. Audit the circuit against the policy, not only the proof system.
@@ -297,21 +277,20 @@ Thresholds are protocol-specific. In a static semi-honest secret-sharing model, 
 
 <Lens level={4} title="Circuits, proving time and side-channel reality">
 
-## Engineering costs
+## Engineering cost
 
 - **Circuit size** dominates proof time and memory; a cleaner circuit can save orders of magnitude.
 - **Prover cost** is much higher than verifier cost; mobile provers are difficult.
 - **Trusted setup** adds ceremony, parameter distribution and verification burden.
 - **MPC networking** dominates WAN deployments; latency and bandwidth shape protocol choice.
 - **Threshold signing** avoids reconstructing a key but introduces coordination and abort handling.
+- **Side channels:** the prover handles the witness; timing, memory access and power can leak it.
+- **Randomness:** biased randomness can reveal a witness or break soundness.
+- **Verifier keys** and proof encodings need strict validation.
 
 ## Side channels and randomness
 
 Proofs and MPC protocols can leak through timing, memory access, power and abort behaviour. Randomness is part of the security boundary: a biased nonce can reveal a witness. Protect proving keys and shares as crown jewels.
-
-<Callout variant="danger" title="Do not accept “zero-knowledge” as a security proof">
-Ask what is hidden, from whom, under what collusion and network assumptions, and what the output itself reveals. A proof system with a broken setup, a leaky prover or a revealing output can fail operationally.
-</Callout>
 
 ## Deployment patterns
 
@@ -329,23 +308,6 @@ Ask what is hidden, from whom, under what collusion and network assumptions, and
 />
 
 
-
-## Engineering cost
-
-- **Prover time and memory** dominate SNARK deployments; proving keys can be huge.
-- **Trusted setup** adds a ceremony and parameter-distribution process.
-- **MPC networking** dominates WAN latency; protocol choice depends on round complexity.
-- **Side channels:** the prover handles the witness; timing, memory access and power can leak it.
-- **Randomness:** biased randomness can reveal a witness or break soundness.
-- **Verifier keys** and proof encodings need strict validation.
-
-## Deployment patterns
-
-1. **Confidential transactions / rollups:** prove state transitions without publishing inputs.
-2. **Selective disclosure credentials:** prove attributes without revealing the document.
-3. **Private analytics:** MPC or secure aggregation across organisations.
-4. **Threshold custody:** distribute signing authority; no single share can sign.
-5. **Compliance proofs:** prove a policy holds without exposing raw records.
 
 ## Checklist
 
